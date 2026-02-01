@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - Djulaymo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <p>✨ Livraison gratuite dès 100€ d'achat</p>
+                    <div class="header-links">
+                        <a href="admin/admin-login.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">DJULAYMO</a>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="shop.html" class="active">Boutique</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="nav-icons">
+                        <button class="icon-btn search-btn"><i class="fas fa-search"></i></button>
+                        <a href="cart.html" class="icon-btn cart-btn">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <button class="icon-btn menu-btn"><i class="fas fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Shop Page -->
+    <section class="shop-page">
+        <div class="container">
+            <h1 class="page-title">Notre Boutique</h1>
+            
+            <div class="shop-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-group">
+                        <h3>Catégorie</h3>
+                        <label><input type="checkbox" name="category" value="femme"> Femme</label>
+                        <label><input type="checkbox" name="category" value="homme"> Homme</label>
+                        <label><input type="checkbox" name="category" value="accessoires"> Accessoires</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Prix</h3>
+                        <label><input type="checkbox" name="price" value="0-50"> 0€ - 50€</label>
+                        <label><input type="checkbox" name="price" value="50-100"> 50€ - 100€</label>
+                        <label><input type="checkbox" name="price" value="100-200"> 100€ - 200€</label>
+                        <label><input type="checkbox" name="price" value="200+"> 200€+</label>
+                    </div>
+                    <button class="btn btn-secondary btn-block" id="clear-filters">Effacer les filtres</button>
+                </aside>
+
+                <!-- Products Area -->
+                <div class="products-area">
+                    <div class="shop-toolbar">
+                        <p class="results-count"><span id="products-count">0</span> produits trouvés</p>
+                        <select id="sort-products" class="sort-select">
+                            <option value="default">Trier par défaut</option>
+                            <option value="price-asc">Prix croissant</option>
+                            <option value="price-desc">Prix décroissant</option>
+                            <option value="name">Nom A-Z</option>
+                        </select>
+                    </div>
+                    <div class="products-grid" id="shop-products">
+                        <!-- Produits chargés dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>DJULAYMO</h3>
+                    <p>Mode moderne et élégante pour tous</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="shop.html">Boutique</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Djulaymo. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data-manager.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion du Contenu - Admin Djulaymo</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-crown"></i> DJULAYMO</h2>
+            <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a href="admin-products.html" class="nav-item">
+                <i class="fas fa-box"></i> Produits
+            </a>
+            <a href="admin-orders.html" class="nav-item">
+                <i class="fas fa-shopping-cart"></i> Commandes
+            </a>
+            <a href="admin-customers.html" class="nav-item">
+                <i class="fas fa-users"></i> Clients
+            </a>
+            <a href="admin-content.html" class="nav-item active">
+                <i class="fas fa-edit"></i> Contenu
+            </a>
+            <a href="admin-settings.html" class="nav-item">
+                <i class="fas fa-cog"></i> Paramètres
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="btn btn-secondary btn-block">
+                <i class="fas fa-globe"></i> Voir le site
+            </a>
+            <button class="btn btn-danger btn-block" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <header class="admin-header">
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>Gestion du Contenu</h1>
+            <div class="admin-user">
+                <span>Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <div class="data-card">
+                <h3><i class="fas fa-home"></i> Page d'accueil - Section Hero</h3>
+                <form id="hero-form">
+                    <div class="form-group">
+                        <label>Titre principal</label>
+                        <input type="text" id="hero-title" class="form-control" placeholder="Collection Printemps 2026">
+                    </div>
+                    <div class="form-group">
+                        <label>Sous-titre</label>
+                        <input type="text" id="hero-subtitle" class="form-control" placeholder="Découvrez notre nouvelle collection élégante">
+                    </div>
+                    <div class="form-group">
+                        <label>Texte du bouton</label>
+                        <input type="text" id="hero-button" class="form-control" placeholder="Découvrir">
+                    </div>
+                    <div class="form-group">
+                        <label>Image de fond (URL)</label>
+                        <input type="text" id="hero-image" class="form-control" placeholder="https://...">
+                        <small>💡 Utilisez des images d'Unsplash pour de belles photos gratuites</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer les modifications
+                    </button>
+                </form>
+            </div>
+
+            <div class="data-card">
+                <h3><i class="fas fa-info-circle"></i> Page À Propos</h3>
+                <form id="about-form">
+                    <div class="form-group">
+                        <label>Notre mission</label>
+                        <textarea id="about-mission" class="form-control" rows="3" placeholder="Créer une mode accessible, durable et élégante pour tous"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Notre histoire</label>
+                        <textarea id="about-story" class="form-control" rows="5" placeholder="Fondée en 2024, Djulaymo est née de la passion pour la mode intemporelle..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer les modifications
+                    </button>
+                </form>
+            </div>
+
+            <div class="data-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-images"></i> Bannières promotionnelles</h3>
+                    <button class="btn btn-primary" onclick="alert('Fonctionnalité à venir')">
+                        <i class="fas fa-plus"></i> Ajouter une bannière
+                    </button>
+                </div>
+                <p style="color: #666; font-size: 14px;">
+                    <i class="fas fa-info-circle"></i> Gérez vos bannières promotionnelles qui apparaissent sur la page d'accueil
+                </p>
+                <div style="background: #f9fafb; padding: 40px; text-align: center; border-radius: 8px; margin-top: 20px;">
+                    <i class="fas fa-image" style="font-size: 48px; color: #ccc; margin-bottom: 15px;"></i>
+                    <p style="color: #666;">Aucune bannière créée</p>
+                    <button class="btn btn-secondary" onclick="alert('Fonctionnalité à venir')">
+                        Créer ma première bannière
+                    </button>
+                </div>
+            </div>
+
+            <div class="data-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-blog"></i> Actualités & Blog</h3>
+                    <button class="btn btn-primary" onclick="alert('Fonctionnalité à venir')">
+                        <i class="fas fa-plus"></i> Nouvel article
+                    </button>
+                </div>
+                <p style="color: #666; font-size: 14px;">
+                    <i class="fas fa-info-circle"></i> Partagez vos actualités et conseils de mode avec vos clients
+                </p>
+                <div style="background: #f9fafb; padding: 40px; text-align: center; border-radius: 8px; margin-top: 20px;">
+                    <i class="fas fa-newspaper" style="font-size: 48px; color: #ccc; margin-bottom: 15px;"></i>
+                    <p style="color: #666;">Aucun article publié</p>
+                    <button class="btn btn-secondary" onclick="alert('Fonctionnalité à venir')">
+                        Rédiger mon premier article
+                    </button>
+                </div>
+            </div>
+
+            <div class="alert alert-info" style="background: #dbeafe; border-left: 4px solid #3b82f6; padding: 20px; border-radius: 8px; margin-top: 30px;">
+                <h4 style="margin-bottom: 10px;"><i class="fas fa-lightbulb"></i> Conseil</h4>
+                <p style="margin: 0; color: #1e40af;">
+                    Les modifications de contenu sont sauvegardées localement. Pour voir les changements, 
+                    rechargez les pages concernées du site web.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="../js/data-manager.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/admin-main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadContent();
+            setupForms();
+        });
+
+        function loadContent() {
+            const content = DataManager.getContent();
+            
+            // Hero
+            if (content.hero) {
+                document.getElementById('hero-title').value = content.hero.title || '';
+                document.getElementById('hero-subtitle').value = content.hero.subtitle || '';
+                document.getElementById('hero-button').value = content.hero.buttonText || '';
+                document.getElementById('hero-image').value = content.hero.image || '';
+            }
+            
+            // About
+            if (content.about) {
+                document.getElementById('about-mission').value = content.about.mission || '';
+                document.getElementById('about-story').value = content.about.story || '';
+            }
+        }
+
+        function setupForms() {
+            // Hero form
+            const heroForm = document.getElementById('hero-form');
+            if (heroForm) {
+                heroForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const content = DataManager.getContent();
+                    content.hero = {
+                        title: document.getElementById('hero-title').value,
+                        subtitle: document.getElementById('hero-subtitle').value,
+                        buttonText: document.getElementById('hero-button').value,
+                        image: document.getElementById('hero-image').value
+                    };
+                    
+                    if (DataManager.updateContent(content)) {
+                        showNotification('Section Hero mise à jour !', 'success');
+                    }
+                });
+            }
+            
+            // About form
+            const aboutForm = document.getElementById('about-form');
+            if (aboutForm) {
+                aboutForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const content = DataManager.getContent();
+                    content.about = {
+                        mission: document.getElementById('about-mission').value,
+                        story: document.getElementById('about-story').value
+                    };
+                    
+                    if (DataManager.updateContent(content)) {
+                        showNotification('Page À Propos mise à jour !', 'success');
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

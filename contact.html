@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Djulaymo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <p>✨ Livraison gratuite dès 100€ d'achat</p>
+                    <div class="header-links">
+                        <a href="admin/admin-login.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">DJULAYMO</a>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="shop.html">Boutique</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html" class="active">Contact</a></li>
+                    </ul>
+                    <div class="nav-icons">
+                        <a href="cart.html" class="icon-btn cart-btn">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contact Content -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <h1 class="page-title">Contactez-nous</h1>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 60px;">
+                <div style="text-align: center; padding: 30px; background: #f9f9f9; border-radius: 8px;">
+                    <i class="fas fa-map-marker-alt" style="font-size: 32px; margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 10px;">Adresse</h3>
+                    <p style="color: #666;">123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+                </div>
+                
+                <div style="text-align: center; padding: 30px; background: #f9f9f9; border-radius: 8px;">
+                    <i class="fas fa-phone" style="font-size: 32px; margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 10px;">Téléphone</h3>
+                    <p style="color: #666;">+33 1 23 45 67 89<br>Lun-Ven: 9h-18h</p>
+                </div>
+                
+                <div style="text-align: center; padding: 30px; background: #f9f9f9; border-radius: 8px;">
+                    <i class="fas fa-envelope" style="font-size: 32px; margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 10px;">Email</h3>
+                    <p style="color: #666;">contact@djulaymo.com<br>Réponse sous 24h</p>
+                </div>
+            </div>
+
+            <div style="max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h2 style="text-align: center; margin-bottom: 30px;">Envoyez-nous un message</h2>
+                
+                <form id="contact-form" style="display: grid; gap: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Nom *</label>
+                        <input type="text" required style="width: 100%; padding: 12px; border: 2px solid #e5e5e5; border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email *</label>
+                        <input type="email" required style="width: 100%; padding: 12px; border: 2px solid #e5e5e5; border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Sujet *</label>
+                        <input type="text" required style="width: 100%; padding: 12px; border: 2px solid #e5e5e5; border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Message *</label>
+                        <textarea rows="6" required style="width: 100%; padding: 12px; border: 2px solid #e5e5e5; border-radius: 6px; font-size: 14px; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-paper-plane"></i> Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>DJULAYMO</h3>
+                    <p>Mode moderne et élégante pour tous</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="shop.html">Boutique</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Djulaymo. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data-manager.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Merci pour votre message !\n\nNous vous répondrons dans les plus brefs délais.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

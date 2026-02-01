@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Clients - Admin Djulaymo</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- Sidebar (même structure) -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-crown"></i> DJULAYMO</h2>
+            <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a href="admin-products.html" class="nav-item">
+                <i class="fas fa-box"></i> Produits
+            </a>
+            <a href="admin-orders.html" class="nav-item">
+                <i class="fas fa-shopping-cart"></i> Commandes
+            </a>
+            <a href="admin-customers.html" class="nav-item active">
+                <i class="fas fa-users"></i> Clients
+            </a>
+            <a href="admin-content.html" class="nav-item">
+                <i class="fas fa-edit"></i> Contenu
+            </a>
+            <a href="admin-settings.html" class="nav-item">
+                <i class="fas fa-cog"></i> Paramètres
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="btn btn-secondary btn-block">
+                <i class="fas fa-globe"></i> Voir le site
+            </a>
+            <button class="btn btn-danger btn-block" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <header class="admin-header">
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>Gestion des Clients</h1>
+            <div class="admin-user">
+                <span>Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-purple">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="total-customers">0</h3>
+                        <p>Total clients</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="total-orders-count">0</h3>
+                        <p>Total commandes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="total-revenue">0 €</h3>
+                        <p>Chiffre d'affaires total</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 id="avg-order-value">0 €</h3>
+                        <p>Panier moyen</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="content-toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-customers" placeholder="Rechercher un client...">
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="export-customers">
+                    <i class="fas fa-download"></i> Exporter
+                </button>
+            </div>
+
+            <!-- Customers Table -->
+            <div class="data-card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Commandes</th>
+                                <th>Total dépensé</th>
+                                <th>Membre depuis</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customers-list">
+                            <!-- Chargé dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="../js/data-manager.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/admin-main.js"></script>
+    <script>
+        // Admin Customers Script
+        let allCustomers = [];
+        let filteredCustomers = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCustomers();
+            loadStats();
+            setupEvents();
+        });
+
+        function loadCustomers() {
+            allCustomers = DataManager.getCustomers();
+            filteredCustomers = [...allCustomers];
+            renderCustomers();
+        }
+
+        function loadStats() {
+            const customers = DataManager.getCustomers();
+            const orders = DataManager.getOrders();
+            
+            document.getElementById('total-customers').textContent = customers.length;
+            document.getElementById('total-orders-count').textContent = orders.length;
+            
+            const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
+            document.getElementById('total-revenue').textContent = formatPrice(totalRevenue);
+            
+            const avgOrder = orders.length > 0 ? totalRevenue / orders.length : 0;
+            document.getElementById('avg-order-value').textContent = formatPrice(avgOrder);
+        }
+
+        function renderCustomers() {
+            const tbody = document.getElementById('customers-list');
+            if (!tbody) return;
+            
+            if (filteredCustomers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Aucun client trouvé</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = filteredCustomers.map(customer => `
+                <tr>
+                    <td><strong>${customer.name}</strong></td>
+                    <td>${customer.email}</td>
+                    <td>${customer.phone}</td>
+                    <td><span class="badge badge-primary">${customer.totalOrders}</span></td>
+                    <td><strong>${formatPrice(customer.totalSpent)}</strong></td>
+                    <td>${formatDate(customer.joinDate)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function setupEvents() {
+            // Recherche
+            const searchInput = document.getElementById('search-customers');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const search = e.target.value.toLowerCase();
+                    filteredCustomers = allCustomers.filter(c => 
+                        c.name.toLowerCase().includes(search) ||
+                        c.email.toLowerCase().includes(search) ||
+                        c.phone.includes(search)
+                    );
+                    renderCustomers();
+                });
+            }
+            
+            // Export
+            const exportBtn = document.getElementById('export-customers');
+            if (exportBtn) {
+                exportBtn.addEventListener('click', () => {
+                    const data = filteredCustomers.map(c => ({
+                        'Nom': c.name,
+                        'Email': c.email,
+                        'Téléphone': c.phone,
+                        'Commandes': c.totalOrders,
+                        'Total dépensé': c.totalSpent,
+                        'Membre depuis': c.joinDate
+                    }));
+                    exportToCSV(data, `clients_${new Date().toISOString().split('T')[0]}.csv`);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

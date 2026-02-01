@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - Djulaymo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <p>✨ Livraison gratuite dès 100€ d'achat</p>
+                    <div class="header-links">
+                        <a href="admin/admin-login.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">DJULAYMO</a>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="shop.html">Boutique</a></li>
+                        <li><a href="about.html" class="active">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="nav-icons">
+                        <a href="cart.html" class="icon-btn cart-btn">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- About Content -->
+    <section style="padding: 80px 0; background: #f9f9f9;">
+        <div class="container">
+            <h1 class="page-title">Notre Histoire</h1>
+            
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 60px;">
+                <p style="font-size: 18px; line-height: 1.8; color: #666;">
+                    Fondée en 2024, Djulaymo est née d'une passion pour la mode intemporelle et accessible. 
+                    Notre mission est de créer des pièces élégantes qui transcendent les tendances éphémères 
+                    pour devenir des essentiels de votre garde-robe.
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 80px;">
+                <div style="text-align: center;">
+                    <div style="width: 80px; height: 80px; background: #000; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px;">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Passion</h3>
+                    <p style="color: #666;">Chaque pièce est créée avec amour et attention aux détails</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="width: 80px; height: 80px; background: #000; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Durabilité</h3>
+                    <p style="color: #666;">Nous nous engageons pour une mode responsable et éthique</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="width: 80px; height: 80px; background: #000; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px;">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Qualité</h3>
+                    <p style="color: #666;">Des matériaux premium pour un confort et une durabilité exceptionnels</p>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <h2 style="font-size: 36px; margin-bottom: 30px;">Rejoignez l'aventure</h2>
+                <p style="font-size: 18px; color: #666; margin-bottom: 30px;">
+                    Découvrez notre collection et laissez-vous séduire par notre univers
+                </p>
+                <a href="shop.html" class="btn btn-primary">Découvrir la boutique</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>DJULAYMO</h3>
+                    <p>Mode moderne et élégante pour tous</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="shop.html">Boutique</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Djulaymo. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data-manager.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

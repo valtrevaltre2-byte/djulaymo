@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Produits - Admin Djulaymo</title>
+    <link rel="stylesheet" href="../css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-crown"></i> DJULAYMO</h2>
+            <button class="sidebar-toggle" id="sidebar-toggle"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a href="admin-products.html" class="nav-item active">
+                <i class="fas fa-box"></i> Produits
+            </a>
+            <a href="admin-orders.html" class="nav-item">
+                <i class="fas fa-shopping-cart"></i> Commandes
+            </a>
+            <a href="admin-customers.html" class="nav-item">
+                <i class="fas fa-users"></i> Clients
+            </a>
+            <a href="admin-content.html" class="nav-item">
+                <i class="fas fa-edit"></i> Contenu
+            </a>
+            <a href="admin-settings.html" class="nav-item">
+                <i class="fas fa-cog"></i> Paramètres
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" class="btn btn-secondary btn-block">
+                <i class="fas fa-globe"></i> Voir le site
+            </a>
+            <button class="btn btn-danger btn-block" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Déconnexion
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Top Bar -->
+        <header class="admin-header">
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>Gestion des Produits</h1>
+            <div class="admin-user">
+                <span>Admin</span>
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Toolbar -->
+            <div class="content-toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-products" placeholder="Rechercher un produit...">
+                    </div>
+                    <select id="filter-category" class="filter-select">
+                        <option value="">Toutes les catégories</option>
+                        <option value="femme">Femme</option>
+                        <option value="homme">Homme</option>
+                        <option value="accessoires">Accessoires</option>
+                    </select>
+                    <select id="filter-status" class="filter-select">
+                        <option value="">Tous les statuts</option>
+                        <option value="active">Actif</option>
+                        <option value="inactive">Inactif</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="add-product-btn">
+                    <i class="fas fa-plus"></i> Ajouter un produit
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-admin-grid" id="products-list">
+                <!-- Chargé dynamiquement -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Add/Edit Product -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="modal-title">Ajouter un produit</h2>
+                <button class="modal-close" id="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="product-form">
+                <div class="modal-body">
+                    <input type="hidden" id="product-id">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-name">Nom du produit *</label>
+                            <input type="text" id="product-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Prix (€) *</label>
+                            <input type="number" id="product-price" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-category">Catégorie *</label>
+                            <select id="product-category" required>
+                                <option value="femme">Femme</option>
+                                <option value="homme">Homme</option>
+                                <option value="accessoires">Accessoires</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-type">Type *</label>
+                            <input type="text" id="product-type" placeholder="Ex: Robe, Chemise..." required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-colors">Couleurs (séparées par des virgules)</label>
+                            <input type="text" id="product-colors" placeholder="Noir, Blanc, Bleu">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-sizes">Tailles (séparées par des virgules)</label>
+                            <input type="text" id="product-sizes" placeholder="S, M, L, XL">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-stock">Stock</label>
+                            <input type="number" id="product-stock" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Badges</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" id="badge-new"> Nouveau</label>
+                                <label><input type="checkbox" id="badge-sale"> En solde</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Images (URLs séparées par des virgules)</label>
+                        <textarea id="product-images" rows="3" placeholder="https://example.com/image1.jpg, https://example.com/image2.jpg"></textarea>
+                        <small>💡 Utilisez des images d'Unsplash pour de belles photos gratuites</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="switch-label">
+                            <input type="checkbox" id="product-active" checked>
+                            <span class="switch"></span>
+                            Produit actif
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-btn">Annuler</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="../js/data-manager.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/admin-main.js"></script>
+    <script src="js/admin-products.js"></script>
+</body>
+</html>
